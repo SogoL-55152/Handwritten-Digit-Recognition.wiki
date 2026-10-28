@@ -1,33 +1,58 @@
 # 手写数字识别系统 · Wiki
 
-基于深度学习的手写数字识别系统：微信小程序书写数字，Spring Boot 网关调用 Flask 模型服务返回识别结果；Vue 管理端负责模型训练、模型管理、用户管理与统计分析。目标准确率 **≥ 90%**。
+团队文档协作入口，面向 M1–M5 全体组员。
+
+项目目标：微信小程序负责手写交互，Vue PC 管理端负责管理功能，Spring Boot 是统一业务网关，Python 在服务端完成模型训练与推理。真实手写场景准确率 **≥90% 是目标，并非当前验收成绩**。
+
+## 当前进度：W1 已集成
+
+五个成员分支已合入 [develop](https://github.com/SogoL-55152/Handwritten-Digit-Recognition/tree/develop)，成员分支保留作交付记录，`main` 不变。
+
+| 成员 | 当前成果 |
+|---|---|
+| M1 | 需求、架构、接口契约/OpenAPI、协作规范及集成记录 |
+| M2 | 认证边界修复、数据库字典与逻辑 ER，61 项测试通过 |
+| M3 | 独立 CNN/MNIST 训练与权重重载，37 项训练测试通过；真实 MNIST 全量基线准确率 99.10% |
+| M4 | 管理端登录、服务端会话核验、管理员路由守卫，43 项测试及构建通过 |
+| M5 | 免登录本地画板、书写/清空/PNG 预览、会话缓存修复，45 项逻辑测试通过 |
+
+以上自动化检查已在合并版本复验；另有 Flask 测试 2 项通过。轻量训练参数测试 27 项包含于训练集合 37 项，不重复累计。本轮没有重新训练 MNIST，沿用既有真实实验记录。
+
+**W1 尚未接通“手机手写 → 服务端识别结果”闭环。** Flask 目前只有健康检查，CNN 为离线训练命令；管理业务和识别上传按后续周计划实现。MNIST 99.10% 不代表画板真实手写准确率。
+
+真人需求确认、代码评审、MySQL 实际落库、浏览器联调、微信开发者工具/真机验收及 Java→Python 图片 Spike 仍待完成，详见 [[W1-交付与验证记录]]。本次按用户指令直接合并，未创建 PR，不代签人工评审或验收。
 
 ## 文档导航
 
 | 文档 | 内容 |
 |---|---|
-| [[团队分工与工作计划]] | 角色分工、7 周 Sprint 计划、交付物责任表、DoD |
-| [[需求规格说明书]] | 范围、角色、FR/NFR、验收口径（v1.0） |
-| [[系统架构设计]] | 总体架构、模块划分、关键流程、技术选型（v1.0） |
-| [[接口契约]] | 前后端与 Java↔Python 接口约定（v1.0） |
-| [[Git与CI规范]] | 分支模型、提交规范、MR 与 CI |
+| [[团队分工与工作计划]] | 分工、7 周任务、交付物与完成定义 |
+| [[需求规格说明书]] | 需求与验收口径，保留真人待确认项 |
+| [[系统架构设计]] | W1 实际边界与后续目标架构 |
+| [[接口契约]] | Java 业务入口、内部 Flask 服务与统一响应 |
+| [[数据库设计]] | 五表 52 字段、固定角色、逻辑关系 ER |
+| [[Git与CI规范]] | 功能分支、PR/CI、Wiki 协作与发布 |
+| [[W1-交付与验证记录]] | 成果入口、实测结果、集成复验与人工待办 |
+| [[W1-MNIST基线训练记录]] | 真实训练参数、逐轮指标与复现方法 |
 
-## 当前阶段
+## 各模块使用指南
 
-**W1**：需求冻结、架构定稿、三端工程跑通。
-
-- `develop`：纯框架基线（四端工程骨架、鉴权、登录、健康检查、CI、Compose）
-- `feature/m1-foundation`：M1 的 W1 交付物（需求、架构、接口契约、Git/CI 规范）
-- 各成员从 `develop` 拉 `feature/<模块>` 分支开发
+- [[后端开发指南]]：Java 17、数据库配置、认证接口与测试。
+- [[模型服务开发指南]]：Flask 健康服务及独立 CPU 训练环境。
+- [[管理端开发指南]]：Node 22、启动、管理员会话与测试。
+- [[小程序开发指南]]：微信工具导入、免登录画板入口及人工验收清单。
 
 ## 相关链接
 
-- [代码仓库](https://github.com/SogoL-55152/Handwritten-Digit-Recognition)
-- [CI 运行记录](https://github.com/SogoL-55152/Handwritten-Digit-Recognition/actions)
-- [OpenAPI 初稿](https://github.com/SogoL-55152/Handwritten-Digit-Recognition/blob/feature/m1-foundation/docs/api/openapi.yaml)
+- [集成代码 develop](https://github.com/SogoL-55152/Handwritten-Digit-Recognition/tree/develop)
+- [GitHub Actions](https://github.com/SogoL-55152/Handwritten-Digit-Recognition/actions)（线上状态以此为准，本地通过不等于线上通过）
+- [OpenAPI 契约](https://github.com/SogoL-55152/Handwritten-Digit-Recognition/blob/develop/docs/api/openapi.yaml)（含后续目标接口，不代表全部实现）
+- [MNIST 原始指标证据](https://github.com/SogoL-55152/Handwritten-Digit-Recognition/tree/develop/docs/evidence/w1)（不含数据集和权重）
 
 ## 维护约定
 
-- Wiki 是团队文档的统一入口，所有成员可直接编辑页面。
-- 接口或表结构变更时，同步更新 [[接口契约]] 并通知相关成员。
-- 页面修改历史可在 Wiki 的 **History** 中查看，重要变更请在页面底部“修订记录”中登记。
+- 有 Wiki 写权限的成员维护相应页面；接口或表结构变更时通知相关成员，意见通过 Issue 或群内反馈。
+- Wiki 与仓库 `docs/` 不自动同步。同步前读取最新 Wiki，合并成员修改后再发布，不能用旧快照覆盖。
+- 本轮保留了用户将过程材料改为“每周交付物验收记录”的修改，没有恢复每周会议记录要求。
+- 周四集中展示本周成果；需求确认、代码评审和验收在团队内部完成，如实记录未完成项。
+- 重要变更登记修订说明，页面历史可在 Wiki 的 History 中查看。
