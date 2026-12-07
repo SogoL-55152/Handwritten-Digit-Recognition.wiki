@@ -1,8 +1,10 @@
+> **资料状态（2026-12-07）** 历史资料。以下步骤和结果仅适用于记录中的阶段、版本或环境。现行说明见 [Home](https://github.com/SogoL-55152/Handwritten-Digit-Recognition/wiki/Home) 与 [测试与验收报告](https://github.com/SogoL-55152/Handwritten-Digit-Recognition/wiki/%E6%B5%8B%E8%AF%95%E4%B8%8E%E9%AA%8C%E6%94%B6%E6%8A%A5%E5%91%8A)。
+
 > 本文同步自仓库 `docs/可信基线切换-w2-canvas-aug.md`（`develop` 分支）。Wiki 只作阅读入口，口径以仓库文档与代码为准。
 
 # 可信基线切换：w1-full-3epoch → w2-canvas-aug-3epoch
 
-> 2026-11-07。触发原因与逐例证据见 [画板识别失败诊断](https://github.com/SogoL-55152/Handwritten-Digit-Recognition/blob/develop/docs/画板识别失败诊断-20261107.md)。
+> 2026-11-07。触发原因与逐例证据见 [画板识别失败诊断](https://github.com/SogoL-55152/Handwritten-Digit-Recognition/blob/fcf48f20a100107e46e6e03e4e0f3a06d5fb92fb/docs/%E7%94%BB%E6%9D%BF%E8%AF%86%E5%88%AB%E5%A4%B1%E8%B4%A5%E8%AF%8A%E6%96%AD-20261107.md)。
 > 本页记录"切换了什么、为什么可信、怎么复现、哪些结论仍然不能宣称"。
 
 ## 1. 结论

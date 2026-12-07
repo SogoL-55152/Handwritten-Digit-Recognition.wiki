@@ -1,3 +1,5 @@
+> **资料状态（2026-12-07）** 团队协作规范。以下 CI 状态与命令按原阶段记录解释。最终提交、产物及签收见 [发布说明与上线门禁](https://github.com/SogoL-55152/Handwritten-Digit-Recognition/wiki/%E5%8F%91%E5%B8%83%E8%AF%B4%E6%98%8E%E4%B8%8E%E4%B8%8A%E7%BA%BF%E9%97%A8%E7%A6%81)。
+
 > 本文同步自仓库 `docs/06-Git与CI规范.md`（`develop` 分支）。Wiki 只作阅读入口，口径以仓库文档与代码为准。
 
 # Git 与 CI 规范

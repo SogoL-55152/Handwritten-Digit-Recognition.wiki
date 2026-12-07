@@ -1,70 +1,13 @@
-# 手写数字识别系统 · Wiki
+# Home
 
-> 面向 M1–M5 全体组员｜**以仓库 `develop` 的 `docs/` 为准**（2026-11-12 同步）｜本页只做入口与索引。
+手写数字识别系统支持在网页和微信小程序上用画板或图片识别数字。完整管理端提供工作空间、标注采集、数据集、训练、模型和统计管理。
 
-## 项目定位（本期口径）
+| 我要找什么 | 入口 |
+| --- | --- |
+| 现行需求与操作 | [需求规格说明书](https://github.com/SogoL-55152/Handwritten-Digit-Recognition/wiki/%E9%9C%80%E6%B1%82%E8%A7%84%E6%A0%BC%E8%AF%B4%E6%98%8E%E4%B9%A6) · [用户手册](https://github.com/SogoL-55152/Handwritten-Digit-Recognition/wiki/%E7%94%A8%E6%88%B7%E6%89%8B%E5%86%8C) · [发布文档总入口](https://github.com/SogoL-55152/Handwritten-Digit-Recognition/blob/1932b62a209953802058d93eaecbfcbf0290456c/docs/finaldocs/README.md) |
+| 架构、接口和数据库 | [系统架构设计](https://github.com/SogoL-55152/Handwritten-Digit-Recognition/wiki/%E7%B3%BB%E7%BB%9F%E6%9E%B6%E6%9E%84%E8%AE%BE%E8%AE%A1) · [接口契约](https://github.com/SogoL-55152/Handwritten-Digit-Recognition/wiki/%E6%8E%A5%E5%8F%A3%E5%A5%91%E7%BA%A6) · [数据库设计](https://github.com/SogoL-55152/Handwritten-Digit-Recognition/wiki/%E6%95%B0%E6%8D%AE%E5%BA%93%E8%AE%BE%E8%AE%A1) |
+| 当前实现、测试证据和待验收项 | [当前状态与验收看板](https://github.com/SogoL-55152/Handwritten-Digit-Recognition/wiki/%E5%BD%93%E5%89%8D%E7%8A%B6%E6%80%81%E4%B8%8E%E9%AA%8C%E6%94%B6%E7%9C%8B%E6%9D%BF) · [测试与验收报告](https://github.com/SogoL-55152/Handwritten-Digit-Recognition/wiki/%E6%B5%8B%E8%AF%95%E4%B8%8E%E9%AA%8C%E6%94%B6%E6%8A%A5%E5%91%8A) · [口径与易错点](https://github.com/SogoL-55152/Handwritten-Digit-Recognition/wiki/%E5%8F%A3%E5%BE%84%E4%B8%8E%E6%98%93%E9%94%99%E7%82%B9) |
+| 部署、上线和隐私 | [部署与运维](https://github.com/SogoL-55152/Handwritten-Digit-Recognition/wiki/%E9%83%A8%E7%BD%B2%E4%B8%8E%E8%BF%90%E7%BB%B4) · [发布说明与上线门禁](https://github.com/SogoL-55152/Handwritten-Digit-Recognition/wiki/%E5%8F%91%E5%B8%83%E8%AF%B4%E6%98%8E%E4%B8%8E%E4%B8%8A%E7%BA%BF%E9%97%A8%E7%A6%81) · [数据留存与隐私](https://github.com/SogoL-55152/Handwritten-Digit-Recognition/wiki/%E6%95%B0%E6%8D%AE%E7%95%99%E5%AD%98%E4%B8%8E%E9%9A%90%E7%A7%81) |
+| 周报、旧设计和评测 | [历史资料索引](https://github.com/SogoL-55152/Handwritten-Digit-Recognition/wiki/%E5%8E%86%E5%8F%B2%E8%B5%84%E6%96%99%E7%B4%A2%E5%BC%95) |
 
-W1–W7 交付的是一个**单部署实例**：一个运维方（SUPER_ADMIN）管模型与训练，终端用户（PC 网页 + 微信小程序）做手写数字识别；管理员可管理多模型、一键切换、异步训练并查看真实指标。
-
-**多租户、用户数据集上传与标注、配额计费、云端托管 broker 不在交付范围**（需求与计划都已明确不做）；剩余工作按工作量排在 W8–W9，见 [[团队分工与工作计划]] 第十章。
-
-## 阅读顺序
-
-| 页面 | 内容 |
-|---|---|
-| [[需求规格说明书]] | 功能与非功能需求、本期范围与明确不做的能力 |
-| [[团队分工与工作计划]] | 五人分工、W1–W9 任务分解（W8–W9 按工作量排） |
-| [[系统架构设计]] | 四端架构、Java/Python 边界、存储与部署 |
-| [[接口契约]] | v1 认证与 v2 业务接口契约 |
-| [[数据库设计]] | 表结构与字段字典 |
-| [[Git与CI规范]] | 分支、PR、CI 与 Wiki 协作 |
-
-## 已交付与验证记录（按周）
-
-| 页面 | 内容 |
-|---|---|
-| [[W1-交付与验证记录]] | 五成员 W1 集成、测试与合并复验 |
-| [[W2-交付与验证记录]] | 端到端识别闭环、实库/HTTP/浏览器实测 |
-| [[W3-模型管理设计与交付]] | 多模型注册表、单一活跃、一键切换与验收 |
-| [[W4-训练管理设计与交付]] | 训练任务状态机、Celery/Redis 四项断言、租约重投、微调 |
-| [[W5-训练可视化与统计设计与交付]] | SSE 实时推送、逐轮训练曲线（行内展开）、统计与最近识别、平台真实状态 |
-
-## 识别质量与基线记录
-
-| 页面 | 内容 |
-|---|---|
-| [[画板识别失败诊断]] | 真实画板失败逐例复现与预处理链路量化 |
-| [[照片导入修复与基线切换]] | 相册照片失败根因、背景归一化与重训结果 |
-| [[可信基线切换-w2-canvas-aug]] | 一次基线切换的清单、复现命令与边界 |
-| [[通用拒识-验证与局限]] | 拒识策略、离线评估与漏拒案例 |
-| [[多位数预览-接口与实测]] | 1–4 位间隔式切分、落库与幂等、分位准确率与实测 |
-| [[图片导入预处理-照片增强]] | 光照归一化 + 二值化 + 加粗，真实照片 3/6 → 5/6 |
-| [[样本采集-标注与同意]] | 用户自报标签、同意与去重、隐私边界 |
-| [[识别详情与原图]] | 最近识别「查看」弹窗、原图落盘与本人可见 |
-| [[服务端500排查记录-20261112]] | 一次「服务暂时异常」的定位与修复 |
-| [[导入图片识别-使用说明]] | 双端选图/预览/上传的限制 |
-| [[W1-MNIST基线训练记录]] | 真实训练结果与复现步骤 |
-
-## 体验版与联调
-
-| 页面 | 内容 |
-|---|---|
-| [[基础体验版-交付与验证记录]] | pilot 模式已验证范围与发布阻塞 |
-| [[基础体验版-范围与发布清单]] | 发布前检查清单 |
-| [[Pilot-接口与配置约定]] | pilot 接口与配置约定 |
-| [[小程序-演示修复记录]] | 免登录画板移除、按钮布局、UUID 兼容 |
-| [[W2-接口实现约定]] | v2 接口合同、幂等与错误码 |
-| [[W3-前收尾清单]] | 微信联调待办与误识别复现配方 |
-
-## 模块指南
-
-四个指南写于 W1 时期，保留作历史参考；当前实现以仓库 README 与上述交付记录为准。
-
-- [[后端开发指南]] · [backend/README.md](https://github.com/SogoL-55152/Handwritten-Digit-Recognition/blob/develop/backend/README.md)
-- [[管理端开发指南]] · [frontend/README.md](https://github.com/SogoL-55152/Handwritten-Digit-Recognition/blob/develop/frontend/README.md)
-- [[模型服务开发指南]] · [model-service/README.md](https://github.com/SogoL-55152/Handwritten-Digit-Recognition/blob/develop/model-service/README.md)
-- [[小程序开发指南]] · [miniprogram/README.md](https://github.com/SogoL-55152/Handwritten-Digit-Recognition/blob/develop/miniprogram/README.md)
-
-## 历史决策
-
-- [[SaaS接口与数据迁移方案-v2.0历史稿]]：2026-11-02 的 v2.0 SaaS 草案，**已失效**，仅作记录。
+**当前发布状态**：正式候选版本尚待冻结。体验版的开放功能与原图留存仍有发布阻塞。详见 [当前状态与验收看板](https://github.com/SogoL-55152/Handwritten-Digit-Recognition/wiki/%E5%BD%93%E5%89%8D%E7%8A%B6%E6%80%81%E4%B8%8E%E9%AA%8C%E6%94%B6%E7%9C%8B%E6%9D%BF)。

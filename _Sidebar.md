@@ -1,54 +1,22 @@
-**手写数字识别系统**
+# _Sidebar
 
-- [[Home]]
+**现行文档**
+- [Home](https://github.com/SogoL-55152/Handwritten-Digit-Recognition/wiki/Home)
+- [发布文档总入口](https://github.com/SogoL-55152/Handwritten-Digit-Recognition/blob/1932b62a209953802058d93eaecbfcbf0290456c/docs/finaldocs/README.md)
+- [需求规格说明书](https://github.com/SogoL-55152/Handwritten-Digit-Recognition/wiki/%E9%9C%80%E6%B1%82%E8%A7%84%E6%A0%BC%E8%AF%B4%E6%98%8E%E4%B9%A6)
+- [用户手册](https://github.com/SogoL-55152/Handwritten-Digit-Recognition/wiki/%E7%94%A8%E6%88%B7%E6%89%8B%E5%86%8C)
+- [系统架构设计](https://github.com/SogoL-55152/Handwritten-Digit-Recognition/wiki/%E7%B3%BB%E7%BB%9F%E6%9E%B6%E6%9E%84%E8%AE%BE%E8%AE%A1)
+- [接口契约](https://github.com/SogoL-55152/Handwritten-Digit-Recognition/wiki/%E6%8E%A5%E5%8F%A3%E5%A5%91%E7%BA%A6)
+- [数据库设计](https://github.com/SogoL-55152/Handwritten-Digit-Recognition/wiki/%E6%95%B0%E6%8D%AE%E5%BA%93%E8%AE%BE%E8%AE%A1)
+- [部署与运维](https://github.com/SogoL-55152/Handwritten-Digit-Recognition/wiki/%E9%83%A8%E7%BD%B2%E4%B8%8E%E8%BF%90%E7%BB%B4)
 
-**计划与约定（以仓库为准）**
+**状态与验收**
+- [当前状态与验收看板](https://github.com/SogoL-55152/Handwritten-Digit-Recognition/wiki/%E5%BD%93%E5%89%8D%E7%8A%B6%E6%80%81%E4%B8%8E%E9%AA%8C%E6%94%B6%E7%9C%8B%E6%9D%BF)
+- [口径与易错点](https://github.com/SogoL-55152/Handwritten-Digit-Recognition/wiki/%E5%8F%A3%E5%BE%84%E4%B8%8E%E6%98%93%E9%94%99%E7%82%B9)
+- [测试与验收报告](https://github.com/SogoL-55152/Handwritten-Digit-Recognition/wiki/%E6%B5%8B%E8%AF%95%E4%B8%8E%E9%AA%8C%E6%94%B6%E6%8A%A5%E5%91%8A)
+- [发布说明与上线门禁](https://github.com/SogoL-55152/Handwritten-Digit-Recognition/wiki/%E5%8F%91%E5%B8%83%E8%AF%B4%E6%98%8E%E4%B8%8E%E4%B8%8A%E7%BA%BF%E9%97%A8%E7%A6%81)
+- [数据留存与隐私](https://github.com/SogoL-55152/Handwritten-Digit-Recognition/wiki/%E6%95%B0%E6%8D%AE%E7%95%99%E5%AD%98%E4%B8%8E%E9%9A%90%E7%A7%81)
+- [基础体验版-范围与发布清单](https://github.com/SogoL-55152/Handwritten-Digit-Recognition/wiki/%E5%9F%BA%E7%A1%80%E4%BD%93%E9%AA%8C%E7%89%88-%E8%8C%83%E5%9B%B4%E4%B8%8E%E5%8F%91%E5%B8%83%E6%B8%85%E5%8D%95)
 
-- [[需求规格说明书]]
-- [[团队分工与工作计划]]
-- [[系统架构设计]]
-- [[接口契约]]
-- [[数据库设计]]
-- [[Git与CI规范]]
-
-**按周交付记录**
-
-- [[W1-交付与验证记录]]
-- [[W2-交付与验证记录]]
-- [[W3-模型管理设计与交付]]
-- [[W4-训练管理设计与交付]]
-- [[W5-训练可视化与统计设计与交付]]
-
-**识别质量与基线**
-
-- [[画板识别失败诊断]]
-- [[照片导入修复与基线切换]]
-- [[可信基线切换-w2-canvas-aug]]
-- [[通用拒识-验证与局限]]
-- [[多位数预览-接口与实测]]
-- [[图片导入预处理-照片增强]]
-- [[样本采集-标注与同意]]
-- [[识别详情与原图]]
-- [[服务端500排查记录-20261112]]
-- [[导入图片识别-使用说明]]
-- [[W1-MNIST基线训练记录]]
-
-**体验版与联调**
-
-- [[基础体验版-交付与验证记录]]
-- [[基础体验版-范围与发布清单]]
-- [[Pilot-接口与配置约定]]
-- [[小程序-演示修复记录]]
-- [[W2-接口实现约定]]
-- [[W3-前收尾清单]]
-
-**模块指南（W1 历史）**
-
-- [[后端开发指南]]
-- [[管理端开发指南]]
-- [[模型服务开发指南]]
-- [[小程序开发指南]]
-
-**历史决策**
-
-- [[SaaS接口与数据迁移方案-v2.0历史稿]]（已失效，仅历史记录）
+**历史资料**
+- [历史资料索引](https://github.com/SogoL-55152/Handwritten-Digit-Recognition/wiki/%E5%8E%86%E5%8F%B2%E8%B5%84%E6%96%99%E7%B4%A2%E5%BC%95)

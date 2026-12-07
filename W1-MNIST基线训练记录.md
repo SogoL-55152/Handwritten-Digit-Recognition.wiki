@@ -1,5 +1,7 @@
 # W1 MNIST 基线训练记录
 
+> **资料状态（2026-12-07）** 历史资料。以下步骤和结果仅适用于记录中的阶段、版本或环境。现行说明见 [Home](https://github.com/SogoL-55152/Handwritten-Digit-Recognition/wiki/Home) 与 [测试与验收报告](https://github.com/SogoL-55152/Handwritten-Digit-Recognition/wiki/%E6%B5%8B%E8%AF%95%E4%B8%8E%E9%AA%8C%E6%94%B6%E6%8A%A5%E5%91%8A)。
+
 > 主责：M3　|　日期：2026-10-28　|　状态：真实子集 smoke、全量基线、权重重载与训练测试均已完成
 
 ## 1. 结论
@@ -52,7 +54,7 @@ D:/Temp/hdr-w1-train/Scripts/python.exe -I -X utf8 model-service/train_mnist.py 
 - 测试准确率 **69.140625%**，总耗时 **21.035 秒**（包括首次数据准备）。
 - 权重保存与重载一致性检查通过。
 - 明确标记 `subset/smoke`，不能当作全量基线。
-- 原始指标：[mnist-smoke-metrics.json](https://github.com/SogoL-55152/Handwritten-Digit-Recognition/blob/develop/docs/evidence/w1/mnist-smoke-metrics.json)。
+- 原始指标：[mnist-smoke-metrics.json](https://github.com/SogoL-55152/Handwritten-Digit-Recognition/blob/fcf48f20a100107e46e6e03e4e0f3a06d5fb92fb/docs/evidence/w1/mnist-smoke-metrics.json)。
 
 ### 全量基线
 
@@ -66,7 +68,7 @@ D:/Temp/hdr-w1-train/Scripts/python.exe -I -X utf8 model-service/train_mnist.py 
 - 总耗时：**61.059 秒**，包含数据加载、训练和 checkpoint 验证，不包含依赖安装。
 - 保存策略：`final_epoch`；不是根据测试准确率挑选“最佳”权重。
 - 重载检查：`checkpoint_reload_verified = true`。
-- 原始指标：[mnist-full-metrics.json](https://github.com/SogoL-55152/Handwritten-Digit-Recognition/blob/develop/docs/evidence/w1/mnist-full-metrics.json)，数值来自程序实际输出。
+- 原始指标：[mnist-full-metrics.json](https://github.com/SogoL-55152/Handwritten-Digit-Recognition/blob/fcf48f20a100107e46e6e03e4e0f3a06d5fb92fb/docs/evidence/w1/mnist-full-metrics.json)，数值来自程序实际输出。
 
 ## 5. 产物
 

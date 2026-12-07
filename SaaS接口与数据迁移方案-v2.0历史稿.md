@@ -1,8 +1,10 @@
-> **已失效（2026-11-09）**：本页是 2026-11-02 的 v2.0 SaaS 草案，已被仓库版计划取代。当前 SaaS 范围见 [[团队分工与工作计划]] 第十章「W8+：SaaS 化路线」，本页仅作历史决策记录保留，不得作为实现依据。
+> **资料状态（2026-12-07）** 已归档的早期方案。现行部署和权限按 [系统架构设计](https://github.com/SogoL-55152/Handwritten-Digit-Recognition/wiki/%E7%B3%BB%E7%BB%9F%E6%9E%B6%E6%9E%84%E8%AE%BE%E8%AE%A1) 与 [口径与易错点](https://github.com/SogoL-55152/Handwritten-Digit-Recognition/wiki/%E5%8F%A3%E5%BE%84%E4%B8%8E%E6%98%93%E9%94%99%E7%82%B9) 核对。
+
+> **已失效（2026-11-09）**：本页是 2026-11-02 的 v2.0 SaaS 草案，已被仓库版计划取代。当前 SaaS 范围见 [团队分工与工作计划](https://github.com/SogoL-55152/Handwritten-Digit-Recognition/wiki/%E5%9B%A2%E9%98%9F%E5%88%86%E5%B7%A5%E4%B8%8E%E5%B7%A5%E4%BD%9C%E8%AE%A1%E5%88%92) 第十章「W8+：SaaS 化路线」，本页仅作历史决策记录保留，不得作为实现依据。
 
 # SaaS 接口与数据迁移方案 v2.0（设计草案）
 
-> 更新：2026-11-02｜M2 协调，各业务主责负责各自接口/迁移｜**未实现、未执行 DDL、未修改 OpenAPI**。本页与 [[需求规格说明书]]、[[系统架构设计]] 配套，不能把接口示例当作当前可调用 API。
+> 更新：2026-11-02｜M2 协调，各业务主责负责各自接口/迁移｜**未实现、未执行 DDL、未修改 OpenAPI**。本页与 [需求规格说明书](https://github.com/SogoL-55152/Handwritten-Digit-Recognition/wiki/%E9%9C%80%E6%B1%82%E8%A7%84%E6%A0%BC%E8%AF%B4%E6%98%8E%E4%B9%A6)、[系统架构设计](https://github.com/SogoL-55152/Handwritten-Digit-Recognition/wiki/%E7%B3%BB%E7%BB%9F%E6%9E%B6%E6%9E%84%E8%AE%BE%E8%AE%A1) 配套，不能把接口示例当作当前可调用 API。
 
 ## 1. 版本和兼容性
 
@@ -55,7 +57,7 @@
 
 成功 `data` 的建议字段：`recognitionId`、`requestId`、`digit`、`confidence`、`modelId`、`modelVersion`、`source`、`processingMs`、`createdAt`。source 只能为允许值，不作为权限依据。返回的置信度不能用于统计真值准确率。
 
-超时后的重复提交在同一账号/空间/操作下去重；幂等键相同但图片摘要不同返回 409。计数规则以 [[需求规格说明书]] 为准。
+超时后的重复提交在同一账号/空间/操作下去重；幂等键相同但图片摘要不同返回 409。计数规则以 [需求规格说明书](https://github.com/SogoL-55152/Handwritten-Digit-Recognition/wiki/%E9%9C%80%E6%B1%82%E8%A7%84%E6%A0%BC%E8%AF%B4%E6%98%8E%E4%B9%A6) 为准。
 
 ### 3.2 训练与指标
 
@@ -73,7 +75,7 @@ Java 传可信 workspaceId、taskId/attempt、资源版本和关联 requestId；
 
 ## 4. 数据模型差异（未实施）
 
-保留 [[数据库设计]] 作为 W1 现状字典。本表列出新增概念，具体列类型、索引名称、外键和升级 SQL 在实现前评审。
+保留 [数据库设计](https://github.com/SogoL-55152/Handwritten-Digit-Recognition/wiki/%E6%95%B0%E6%8D%AE%E5%BA%93%E8%AE%BE%E8%AE%A1) 作为 W1 现状字典。本表列出新增概念，具体列类型、索引名称、外键和升级 SQL 在实现前评审。
 
 | 对象 | 建议变更 | 一致性要求 |
 |---|---|---|
